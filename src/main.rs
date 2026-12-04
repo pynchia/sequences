@@ -1,9 +1,10 @@
 use macroquad::prelude::*;
-
+mod draw;
 
 const WINDOW_WIDTH:f32 = 1024.0;
 const WINDOW_HEIGHT:f32 = 800.0;
 const NUM_ELEMENTS:u32 = 10;
+
 
 fn window_conf() -> Conf {
     Conf {
@@ -23,22 +24,22 @@ fn window_conf() -> Conf {
 async fn main() {
     let mut results: Vec<f32> = Vec::new();
 
-    // calc all the values
-    for n in 0..NUM_ELEMENTS {
-        results.push(fibonacci(n));
-    }
-
     // set the stage
     set_camera(&Camera2D {
         zoom: vec2(2.0 / WINDOW_WIDTH, 2.0 / WINDOW_HEIGHT),
         target: vec2(WINDOW_WIDTH / 2.0, 0.0),
         ..Default::default()
     });
-    
+
+    // calc all the values
+    for n in 0..NUM_ELEMENTS {
+        results.push(fibonacci(n));
+    }    
+ 
     clear_background(BLACK);
     loop {
         for &val in &results {
-            draw_line(val, 100.0, val, -100.0, 1.0, RED); 
+            draw::draw_value(val);
         }
         next_frame().await;
     }
