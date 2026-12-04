@@ -4,7 +4,7 @@ mod draw;
 
 const WINDOW_WIDTH:f32 = 1024.0;
 const WINDOW_HEIGHT:f32 = 800.0;
-const NUM_ELEMENTS:u32 = 10;
+const NUM_ELEMENTS:u32 = 100;
 
 
 fn window_conf() -> Conf {
@@ -40,8 +40,12 @@ async fn main() {
  
     clear_background(BLACK);
     loop {
+        let mut prev_val: f32 = 0.0;
+        let mut y_factor: f32 = 1.0;
         for &val in &results {
-            draw::draw_value(val);
+            draw::draw_value(val, prev_val, y_factor);
+            prev_val = val;
+            y_factor = - y_factor;
         }
         next_frame().await;
     }

@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 use std::sync::LazyLock;
+use memoize::memoize;
 
 
 const SEQUENCE_FUNCTIONS: LazyLock<HashMap<&str, fn(u32) -> f32>> =
@@ -15,6 +16,7 @@ pub fn get_calc_function_by_name(name: &str) -> Option<fn(u32) -> f32> {
 
 // sequence functions from here on
 
+#[memoize]
 fn fibonacci(n: u32) -> f32 {
     if n == 0 {
         return 0.0;
