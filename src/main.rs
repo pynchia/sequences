@@ -4,18 +4,19 @@ mod draw;
 
 const WINDOW_WIDTH:f32 = 1024.0;
 const WINDOW_HEIGHT:f32 = 800.0;
-const NUM_ELEMENTS:u32 = 100;
+const NUM_ELEMENTS:u32 = 500;
 
 
 fn window_conf() -> Conf {
     Conf {
-        window_title: "Shapes".to_owned(),
-        platform: miniquad::conf::Platform {
-            linux_backend: miniquad::conf::LinuxBackend::WaylandOnly,
-            ..Default::default()
-        },
-        window_width: WINDOW_WIDTH as i32,
-        window_height: WINDOW_HEIGHT as i32,
+        window_title: "Recaman".to_owned(),
+        // platform: miniquad::conf::Platform {
+        //     linux_backend: miniquad::conf::LinuxBackend::WaylandOnly,
+        //     ..Default::default()
+        // },
+        fullscreen: true,
+        // window_width: WINDOW_WIDTH as i32,
+        // window_height: WINDOW_HEIGHT as i32,
         ..Default::default()
     }
 }
@@ -32,7 +33,7 @@ async fn main() {
         ..Default::default()
     });
 
-    let calc_function = calc::get_calc_function_by_name("fibonacci").expect("no such sequence!");
+    let calc_function = calc::get_calc_function_by_name("sinx_x").expect("no such sequence!");
     // apply the function to all values
     for n in 0..NUM_ELEMENTS {
         results.push(calc_function(n));

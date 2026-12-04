@@ -6,7 +6,7 @@ use memoize::memoize;
 const SEQUENCE_FUNCTIONS: LazyLock<HashMap<&str, fn(u32) -> f32>> =
     LazyLock::new(|| HashMap::from([
         ("fibonacci", fibonacci as fn(u32) -> f32),
-        // ("recaman", recaman),
+        ("sinx_x", sin_fun as fn(u32) -> f32),
     ]));
 
 
@@ -29,6 +29,10 @@ fn fibonacci(n: u32) -> f32 {
 }
 
 
-// fn recaman(n: u32) -> f32 {
-
-// }
+fn sin_fun(n: u32) -> f32 {
+    if n == 0 {
+        return 0.0;
+    }
+    let nf = n as f32;
+    nf.to_radians().sin()*nf * 50.0
+}
