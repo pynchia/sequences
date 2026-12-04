@@ -1,4 +1,5 @@
 use macroquad::prelude::*;
+mod calc;
 mod draw;
 
 const WINDOW_WIDTH:f32 = 1024.0;
@@ -31,9 +32,10 @@ async fn main() {
         ..Default::default()
     });
 
-    // calc all the values
+    let calc_function = calc::get_calc_function_by_name("fibonacci").expect("no such sequence!");
+    // apply the function to all values
     for n in 0..NUM_ELEMENTS {
-        results.push(fibonacci(n));
+        results.push(calc_function(n));
     }    
  
     clear_background(BLACK);
@@ -44,20 +46,3 @@ async fn main() {
         next_frame().await;
     }
 }
-
-
-fn fibonacci(n: u32) -> f32 {
-    if n == 0 {
-        return 0.0;
-    }
-    let (mut n2, mut n1) = (0.0f32, 1.0f32);
-    for _ in 1..n {
-        (n2, n1) = (n1, n2 + n1);
-    }
-    n1
-}
-
-
-// fn recaman(n: i32) -> Result<i32, String> {
-
-// }

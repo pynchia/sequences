@@ -1,0 +1,32 @@
+use std::collections::HashMap;
+use std::sync::LazyLock;
+
+
+const SEQUENCE_FUNCTIONS: LazyLock<HashMap<&str, fn(u32) -> f32>> =
+    LazyLock::new(|| HashMap::from([
+        ("fibonacci", fibonacci as fn(u32) -> f32),
+        // ("recaman", recaman),
+    ]));
+
+
+pub fn get_calc_function_by_name(name: &str) -> Option<fn(u32) -> f32> {
+    SEQUENCE_FUNCTIONS.get(name).copied()
+}
+
+// sequence functions from here on
+
+fn fibonacci(n: u32) -> f32 {
+    if n == 0 {
+        return 0.0;
+    }
+    let (mut n2, mut n1) = (0.0f32, 1.0f32);
+    for _ in 1..n {
+        (n2, n1) = (n1, n2 + n1);
+    }
+    n1
+}
+
+
+// fn recaman(n: u32) -> f32 {
+
+// }
