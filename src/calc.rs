@@ -7,6 +7,7 @@ const SEQUENCE_FUNCTIONS: LazyLock<HashMap<&str, fn(u32) -> f32>> =
     LazyLock::new(|| HashMap::from([
         ("fibonacci", fibonacci as fn(u32) -> f32),
         ("sinx_x", sin_fun as fn(u32) -> f32),
+        ("alternate", alternate as fn(u32) -> f32),
     ]));
 
 
@@ -34,5 +35,13 @@ fn sin_fun(n: u32) -> f32 {
         return 0.0;
     }
     let nf = n as f32;
-    nf.to_radians().sin()*nf * 50.0
+    nf.to_radians().sin()*nf * 30.0 - nf.to_radians().cos()*nf
+}
+
+
+fn alternate(n: u32) -> f32 {
+    let nf = n as f32;
+    let res = (-1.0f32).powf(nf) * nf;
+    println!("s({n}) = {res}");
+    res
 }
