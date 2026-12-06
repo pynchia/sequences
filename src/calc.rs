@@ -3,15 +3,16 @@ use std::sync::LazyLock;
 use memoize::memoize;
 
 
-const SEQUENCE_FUNCTIONS: LazyLock<HashMap<&str, fn(u32) -> f32>> =
+type SequenceFn = fn(u32) -> f32;
+const SEQUENCE_FUNCTIONS: LazyLock<HashMap<&str, SequenceFn>> =
     LazyLock::new(|| HashMap::from([
-        ("fibonacci", fibonacci as fn(u32) -> f32),
-        ("sinx_x", sin_fun as fn(u32) -> f32),
-        ("alternate", alternate as fn(u32) -> f32),
+        ("fibonacci", fibonacci as SequenceFn),
+        ("sinx_x", sin_fun as SequenceFn),
+        ("alternate", alternate as SequenceFn),
     ]));
 
 
-pub fn get_calc_function_by_name(name: &str) -> Option<fn(u32) -> f32> {
+pub fn get_calc_function_by_name(name: &str) -> Option<SequenceFn> {
     SEQUENCE_FUNCTIONS.get(name).copied()
 }
 

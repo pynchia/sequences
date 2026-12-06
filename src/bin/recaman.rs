@@ -1,12 +1,12 @@
 use macroquad::prelude::*;
 
-const WINDOW_WIDTH:f32 = 1170.0 * 2.0;
-const WINDOW_HEIGHT:f32 = 540.0 * 2.0;
+// const WINDOW_WIDTH:f32 = 1920.0;
+const WINDOW_HEIGHT:f32 = 1080.0;
 const WINDOW_HEIGHT2:f32 = WINDOW_HEIGHT / 2.0;
-const SCALE_FACTOR:f32 = 5.0;
+const SCALE_FACTOR:f32 = 4.0;
 const NUM_ELEMENTS:u32 = 1000;
-const COLOR_FWD:Color = Color::new(0.56, 0.56, 0.56, 1.00);
-const COLOR_BWD:Color = Color::new(0.72, 0.0, 0.02, 1.00);
+const COLOR_BWD:Color = Color::new(0.56, 0.56, 0.56, 1.00);
+const COLOR_FWD:Color = Color::new(0.72, 0.0, 0.02, 1.00);
 
 
 fn window_conf() -> Conf {
@@ -16,9 +16,9 @@ fn window_conf() -> Conf {
         //     linux_backend: miniquad::conf::LinuxBackend::WaylandOnly,
         //     ..Default::default()
         // },
-        // fullscreen: true,
-        window_width: WINDOW_WIDTH as i32,
-        window_height: WINDOW_HEIGHT as i32,
+        fullscreen: true,
+        // window_width: WINDOW_WIDTH as i32,
+        // window_height: WINDOW_HEIGHT as i32,
         ..Default::default()
     }
 }
